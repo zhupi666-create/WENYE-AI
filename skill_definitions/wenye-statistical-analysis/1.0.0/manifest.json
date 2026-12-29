@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-statistical-analysis",
+  "version": "1.0.0",
+  "description": "定量分析：分析方法选择、前提检查与真实统计结果的解释；数值一律由受控统计执行器计算，模型不得生成统计量",
+  "methodology": "statistical_analysis",
+  "status": "draft",
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "source_commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+  "license": "MIT (original) + Proprietary-WENYE-Internal (adaptation)",
+  "attribution": "改编自 K-Dense scientific-agent-skills 的 statistical-analysis v2.0（MIT License, Copyright (c) 2025 K-Dense Inc.）。问野移除其计算脚本，改为调用受控统计执行器；模型只做方法建议与解释。原始许可全文见 NOTICE.md",
+  "input_contract": "statistical_interpretation_input",
+  "output_contract": "statistical_interpretation_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": true,
+  "allow_network": true,
+  "timeout_seconds": 180,
+  "max_input_chars": 40000,
+  "max_output_tokens": 8192,
+  "memory_class": "medium",
+  "python_packages": [],
+  "system_binaries": []
+}

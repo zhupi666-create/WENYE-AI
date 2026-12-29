@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-qualitative-coding",
+  "version": "1.1.0",
+  "description": "质性分析：把访谈转写稿转成可核验的编码手册、片段级编码、主题与解释性结论，默认主题分析，支持建构主义扎根理论与框架分析",
+  "methodology": "qualitative_coding",
+  "status": "draft",
+  "source_url": "",
+  "source_commit": "",
+  "license": "Proprietary-WENYE-Internal",
+  "attribution": "问野 WENYE AI 自建（阶段四）。方法结构参考质性研究通行做法与第三方公开资料的方法学思路（见 NOTICE.md），未复制第三方正文或源码。1.1.0 在 1.0.0 基础上优化方法选择、编码手册修订、反例处理与 grounding 表述",
+  "input_contract": "qualitative_coding_input",
+  "output_contract": "qualitative_coding_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": true,
+  "allow_network": true,
+  "timeout_seconds": 300,
+  "max_input_chars": 60000,
+  "max_output_tokens": 16384,
+  "memory_class": "large",
+  "python_packages": [],
+  "system_binaries": []
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-survey-design",
+  "version": "1.0.0",
+  "description": "问卷设计：构念定义与操作化、题项与量表设计、抽样方案、预测试与效度安排；量表来源必须可核查",
+  "methodology": "survey_design",
+  "status": "draft",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_commit": "ef837de0630953922228d16e20f41ca160a8c187",
+  "license": "MIT (original) + Proprietary-WENYE-Internal (adaptation)",
+  "attribution": "改编自 AlterLab Academic Skills 的 alterlab-survey-design v1.1.0（MIT License, Copyright (c) 2026 AlterLab Creative Technologies Laboratory）。问野 WENYE AI 完成了中文化、契约化与量表来源/样本量真实性约束的改写；原始许可全文见 NOTICE.md",
+  "input_contract": "survey_design_input",
+  "output_contract": "survey_design_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": false,
+  "allow_network": true,
+  "timeout_seconds": 180,
+  "max_input_chars": 20000,
+  "max_output_tokens": 8192,
+  "memory_class": "small",
+  "python_packages": [],
+  "system_binaries": []
+}

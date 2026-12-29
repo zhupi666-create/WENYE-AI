@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-interview-design",
+  "version": "1.0.0",
+  "description": "访谈设计：把研究问题转成模块化访谈提纲，含主问题、追问、知情同意、预测试与版本修订记录",
+  "methodology": "interview_design",
+  "status": "draft",
+  "source_url": "",
+  "source_commit": "",
+  "license": "Proprietary-WENYE-Internal",
+  "attribution": "问野 WENYE AI 自建（阶段二）。方法结构参考公开的质性研究通行做法，未复制第三方 Skill 文本",
+  "input_contract": "interview_design_input",
+  "output_contract": "interview_design_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": false,
+  "allow_network": true,
+  "timeout_seconds": 180,
+  "max_input_chars": 20000,
+  "max_output_tokens": 8192,
+  "memory_class": "small",
+  "python_packages": [],
+  "system_binaries": []
+}

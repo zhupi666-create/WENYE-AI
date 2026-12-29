@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-mixed-methods",
+  "version": "1.0.0",
+  "description": "混合方法研究设计：确定设计类型、两条研究链、整合点与质量判据；本阶段只交付设计，不做多源实证整合",
+  "methodology": "mixed_methods_design",
+  "status": "draft",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_commit": "ef837de0630953922228d16e20f41ca160a8c187",
+  "license": "MIT (original) + Proprietary-WENYE-Internal (adaptation)",
+  "attribution": "改编自 AlterLab Academic Skills 的 alterlab-mixed-methods v1.1.0（MIT License, Copyright (c) 2026 AlterLab Creative Technologies Laboratory）。问野 WENYE AI 限定其用途为「仅设计」，实证整合留待阶段五；原始许可全文见 NOTICE.md",
+  "input_contract": "mixed_methods_design_input",
+  "output_contract": "mixed_methods_design_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": false,
+  "allow_network": true,
+  "timeout_seconds": 180,
+  "max_input_chars": 20000,
+  "max_output_tokens": 8192,
+  "memory_class": "small",
+  "python_packages": [],
+  "system_binaries": []
+}

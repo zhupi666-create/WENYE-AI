@@ -1,0 +1,36 @@
+{
+  "skill_id": "wenye-mixed-methods",
+  "version": "1.2.0",
+  "description": "混合方法双能力：①研究设计（设计类型、两条链、整合点与质量判据）；②实证整合（联合展示、关系分类与元推论，要求两侧真实证据）",
+  "methodology": "mixed_methods_design_and_integration",
+  "status": "draft",
+  "source_url": "https://github.com/AlterLab-IEU/AlterLab-Academic-Skills",
+  "source_commit": "ef837de0630953922228d16e20f41ca160a8c187",
+  "license": "MIT (original) + Proprietary-WENYE-Internal (adaptation)",
+  "attribution": "改编自 AlterLab Academic Skills 的 alterlab-mixed-methods v1.1.0（MIT License, Copyright (c) 2026 AlterLab Creative Technologies Laboratory）。1.0.0 只做设计，1.1.0 只做实证整合，1.2.0 把两项能力并入同一版本并按契约分流；原始许可全文见 NOTICE.md",
+  "input_contract": "mixed_methods_integration_input",
+  "output_contract": "mixed_methods_integration_output",
+  "contracts": [
+    {
+      "task": "design",
+      "input_contract": "mixed_methods_design_input",
+      "output_contract": "mixed_methods_design_output"
+    }
+  ],
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": false,
+  "allow_network": true,
+  "timeout_seconds": 300,
+  "max_input_chars": 60000,
+  "max_output_tokens": 16384,
+  "memory_class": "large",
+  "python_packages": [],
+  "system_binaries": []
+}

@@ -1,0 +1,34 @@
+.venv
+.venv-stats
+.tmp
+.pytest_tmp
+.workbuddy
+backups
+output
+tool_kit
+verification
+resources
+tmp_kb_merge
+tmp_kb_normalized
+scripts/verify_phase3_real_workflow.py
+scripts/verify_phase4_real_workflow.py
+storage
+frontend/node_modules
+frontend/dist
+__pycache__
+*.pyc
+.pytest_cache
+.data
+.git
+.env
+.env.*
+*.key
+*.pem
+*.db
+*.zip
+tests
+docs
+third_party_refs
+*.log
+# 注意：skill_definitions 必须进入镜像（Dockerfile 中 COPY），不要在此排除。
+# third_party_refs 仅作本地调研参考，生产镜像不包含。

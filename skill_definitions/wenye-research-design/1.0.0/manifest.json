@@ -1,0 +1,29 @@
+{
+  "skill_id": "wenye-research-design",
+  "version": "1.0.0",
+  "description": "研究设计结构化：把研究问题、理论视角、方法、抽样、伦理与分析计划组织成可核验的对应关系",
+  "methodology": "research_design",
+  "status": "draft",
+  "source_url": "",
+  "source_commit": "",
+  "license": "Proprietary-WENYE-Internal",
+  "attribution": "问野 WENYE AI 自建（阶段一骨架，方法细则在阶段二补齐）",
+  "input_contract": "research_design_input",
+  "output_contract": "research_design_output",
+  "required_context": [],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": true,
+  "allow_network": true,
+  "timeout_seconds": 120,
+  "max_input_chars": 20000,
+  "max_output_tokens": 4096,
+  "memory_class": "small",
+  "python_packages": [],
+  "system_binaries": []
+}

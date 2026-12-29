@@ -1,0 +1,31 @@
+{
+  "skill_id": "wenye-interview-design",
+  "version": "1.1.0",
+  "description": "田野访谈提纲设计与修订。按对象、时间和访谈形式关联研究问题、核心题与探测，检查偏差、知情同意和试访计划",
+  "methodology": "interview_design",
+  "status": "draft",
+  "source_url": "https://github.com/Lambenthan/interview-guide-design",
+  "source_commit": "a1b69b7f5efea4988a2bd9a215a81b470159f17a",
+  "license": "Proprietary-WENYE-Internal",
+  "attribution": "问野成员二访谈设计升级。方法参考 Lambenthan、Miguel Clavel、Alexander Ouellet 的 MIT 项目，来源和授权见 NOTICE.md",
+  "input_contract": "interview_design_input",
+  "output_contract": "interview_protocol_output",
+  "required_context": [
+    "fieldwork.md"
+  ],
+  "allowed_tools": [
+    "llm.deepseek.chat"
+  ],
+  "allowed_domains": [
+    "api.deepseek.com"
+  ],
+  "allowed_paths": [],
+  "requires_source_consent": false,
+  "allow_network": true,
+  "timeout_seconds": 180,
+  "max_input_chars": 20000,
+  "max_output_tokens": 8192,
+  "memory_class": "small",
+  "python_packages": [],
+  "system_binaries": []
+}

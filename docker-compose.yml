@@ -1,0 +1,262 @@
+name: wenye_ai
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 96m
+    cpus: 0.25
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYPI_INDEX_URL: ${PYPI_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    environment:
+      APP_NAME: ${APP_NAME:-WENYE AI}
+      APP_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the server .env file}
+      DB_FALLBACK_TO_SQLITE: "false"
+      STORAGE_ROOT: /app/storage
+      RESOURCES_ROOT: /app/resources
+      CASE_LIBRARY_ROOT: /app/resources/cases
+      DEFAULT_USER_ID: ${DEFAULT_USER_ID:-dev-user}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://127.0.0.1:8080}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      ALLOW_DEV_USER_HEADER: ${ALLOW_DEV_USER_HEADER:-false}
+      REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-false}
+      JUDGE_LOGIN_ENABLED: ${JUDGE_LOGIN_ENABLED:-false}
+      JUDGE_LOGIN_NAME: ${JUDGE_LOGIN_NAME:-judge01}
+      JUDGE_LOGIN_PASSWORD: ${JUDGE_LOGIN_PASSWORD:-}
+      AUTH_TEST_MODE: ${AUTH_TEST_MODE:-false}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-7}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      TERMS_VERSION: ${TERMS_VERSION:-v1.0}
+      PRIVACY_POLICY_VERSION: ${PRIVACY_POLICY_VERSION:-v1.0}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      TASK_EXECUTION_MODE: celery
+      ASYNC_ANALYSIS_ENABLED: ${ASYNC_ANALYSIS_ENABLED:-true}
+      TASK_TIMEOUT_SECONDS: ${TASK_TIMEOUT_SECONDS:-900}
+      TASK_MAX_RETRIES: ${TASK_MAX_RETRIES:-2}
+      REDIS_URL: redis://redis:6379/1
+      TASK_QUEUE_RESULT_BACKEND: redis://redis:6379/2
+      LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-4096}
+      LLM_EXTRACTION_MAX_TOKENS: ${LLM_EXTRACTION_MAX_TOKENS:-8192}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-120}
+      UPLOAD_MAX_SIZE_MB: ${UPLOAD_MAX_SIZE_MB:-20}
+      USER_STORAGE_LIMIT_MB: ${USER_STORAGE_LIMIT_MB:-200}
+      DAILY_AI_REQUEST_LIMIT: ${DAILY_AI_REQUEST_LIMIT:-20}
+      DAILY_DEEP_ANALYSIS_LIMIT: ${DAILY_DEEP_ANALYSIS_LIMIT:-3}
+      DAILY_REPORT_LIMIT: ${DAILY_REPORT_LIMIT:-3}
+      # 0 表示管理员账号不设单日次数上限（仍受全站预算约束）。
+      ADMIN_DAILY_AI_REQUEST_LIMIT: ${ADMIN_DAILY_AI_REQUEST_LIMIT:-0}
+      ADMIN_DAILY_DEEP_ANALYSIS_LIMIT: ${ADMIN_DAILY_DEEP_ANALYSIS_LIMIT:-0}
+      ADMIN_DAILY_REPORT_LIMIT: ${ADMIN_DAILY_REPORT_LIMIT:-0}
+      DAILY_GLOBAL_MODEL_CALL_LIMIT: ${DAILY_GLOBAL_MODEL_CALL_LIMIT:-1000}
+      DAILY_GLOBAL_TOKEN_BUDGET: ${DAILY_GLOBAL_TOKEN_BUDGET:-2000000}
+      MAX_CONCURRENT_ANALYSIS: ${MAX_CONCURRENT_ANALYSIS:-1}
+      MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-1}
+      ALLOWED_FILE_EXTENSIONS: ${ALLOWED_FILE_EXTENSIONS:-.pdf,.doc,.docx,.txt,.md,.csv,.xlsx,.xls}
+      PII_REDACTION_ENABLED: ${PII_REDACTION_ENABLED:-true}
+      # 阶段一：Skill 定义随镜像发布（SKILLS_ROOT 指向镜像内目录，不挂载宿主机）。
+      # 外部出域默认全部关闭，敏感资料仍需 SourcePolicy 显式授权后才可调用。
+      SKILLS_ENABLED: ${SKILLS_ENABLED:-true}
+      SKILLS_ROOT: /app/skill_definitions
+      SKILLS_AUTO_SYNC_ON_STARTUP: ${SKILLS_AUTO_SYNC_ON_STARTUP:-true}
+      SKILL_LOADER_CHAR_BUDGET: ${SKILL_LOADER_CHAR_BUDGET:-6000}
+      SKILL_RUN_MAX_INPUT_CHARS: ${SKILL_RUN_MAX_INPUT_CHARS:-20000}
+      EXTERNAL_CALLS_ENABLED: ${EXTERNAL_CALLS_ENABLED:-false}
+      DEFAULT_ALLOW_CLOUD: ${DEFAULT_ALLOW_CLOUD:-false}
+      DEFAULT_ALLOW_LLM: ${DEFAULT_ALLOW_LLM:-false}
+    volumes:
+      - ./storage:/app/storage
+      - ./resources:/app/resources:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "-c", "python scripts/migrate.py && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYPI_INDEX_URL: ${PYPI_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    environment:
+      APP_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the server .env file}
+      DB_FALLBACK_TO_SQLITE: "false"
+      STORAGE_ROOT: /app/storage
+      RESOURCES_ROOT: /app/resources
+      CASE_LIBRARY_ROOT: /app/resources/cases
+      DEFAULT_USER_ID: ${DEFAULT_USER_ID:-dev-user}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      ALLOW_DEV_USER_HEADER: ${ALLOW_DEV_USER_HEADER:-false}
+      REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-false}
+      AUTH_TEST_MODE: ${AUTH_TEST_MODE:-false}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-7}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      TERMS_VERSION: ${TERMS_VERSION:-v1.0}
+      PRIVACY_POLICY_VERSION: ${PRIVACY_POLICY_VERSION:-v1.0}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      TASK_EXECUTION_MODE: celery
+      ASYNC_ANALYSIS_ENABLED: ${ASYNC_ANALYSIS_ENABLED:-true}
+      TASK_TIMEOUT_SECONDS: ${TASK_TIMEOUT_SECONDS:-900}
+      TASK_MAX_RETRIES: ${TASK_MAX_RETRIES:-2}
+      REDIS_URL: redis://redis:6379/1
+      TASK_QUEUE_RESULT_BACKEND: redis://redis:6379/2
+      LLM_PROVIDER: ${LLM_PROVIDER:-deepseek}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-4096}
+      LLM_EXTRACTION_MAX_TOKENS: ${LLM_EXTRACTION_MAX_TOKENS:-8192}
+      LLM_REQUEST_TIMEOUT_SECONDS: ${LLM_REQUEST_TIMEOUT_SECONDS:-120}
+      UPLOAD_MAX_SIZE_MB: ${UPLOAD_MAX_SIZE_MB:-20}
+      USER_STORAGE_LIMIT_MB: ${USER_STORAGE_LIMIT_MB:-200}
+      DAILY_AI_REQUEST_LIMIT: ${DAILY_AI_REQUEST_LIMIT:-20}
+      DAILY_DEEP_ANALYSIS_LIMIT: ${DAILY_DEEP_ANALYSIS_LIMIT:-3}
+      DAILY_REPORT_LIMIT: ${DAILY_REPORT_LIMIT:-3}
+      # 0 表示管理员账号不设单日次数上限（仍受全站预算约束）。
+      ADMIN_DAILY_AI_REQUEST_LIMIT: ${ADMIN_DAILY_AI_REQUEST_LIMIT:-0}
+      ADMIN_DAILY_DEEP_ANALYSIS_LIMIT: ${ADMIN_DAILY_DEEP_ANALYSIS_LIMIT:-0}
+      ADMIN_DAILY_REPORT_LIMIT: ${ADMIN_DAILY_REPORT_LIMIT:-0}
+      DAILY_GLOBAL_MODEL_CALL_LIMIT: ${DAILY_GLOBAL_MODEL_CALL_LIMIT:-1000}
+      DAILY_GLOBAL_TOKEN_BUDGET: ${DAILY_GLOBAL_TOKEN_BUDGET:-2000000}
+      MAX_CONCURRENT_ANALYSIS: ${MAX_CONCURRENT_ANALYSIS:-1}
+      MAX_CONCURRENT_HEAVY_TASKS: ${MAX_CONCURRENT_HEAVY_TASKS:-1}
+      ALLOWED_FILE_EXTENSIONS: ${ALLOWED_FILE_EXTENSIONS:-.pdf,.doc,.docx,.txt,.md,.csv,.xlsx,.xls}
+      PII_REDACTION_ENABLED: ${PII_REDACTION_ENABLED:-true}
+      # 阶段一：Skill 定义随镜像发布（SKILLS_ROOT 指向镜像内目录，不挂载宿主机）。
+      # 外部出域默认全部关闭，敏感资料仍需 SourcePolicy 显式授权后才可调用。
+      SKILLS_ENABLED: ${SKILLS_ENABLED:-true}
+      SKILLS_ROOT: /app/skill_definitions
+      SKILLS_AUTO_SYNC_ON_STARTUP: ${SKILLS_AUTO_SYNC_ON_STARTUP:-true}
+      SKILL_LOADER_CHAR_BUDGET: ${SKILL_LOADER_CHAR_BUDGET:-6000}
+      SKILL_RUN_MAX_INPUT_CHARS: ${SKILL_RUN_MAX_INPUT_CHARS:-20000}
+      EXTERNAL_CALLS_ENABLED: ${EXTERNAL_CALLS_ENABLED:-false}
+      DEFAULT_ALLOW_CLOUD: ${DEFAULT_ALLOW_CLOUD:-false}
+      DEFAULT_ALLOW_LLM: ${DEFAULT_ALLOW_LLM:-false}
+    volumes:
+      - ./storage:/app/storage
+      - ./resources:/app/resources:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "-c", "python scripts/migrate.py && exec celery -A app.tasks.celery_app.celery_app worker --loglevel=WARNING --concurrency=1 --without-gossip --without-mingle"]
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.75
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in the server .env file}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the server .env file}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the server .env file}
+    command:
+      - postgres
+      - -c
+      - max_connections=40
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.75
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1", "--maxmemory", "96mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.25
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  postgres_data:
+  redis_data:

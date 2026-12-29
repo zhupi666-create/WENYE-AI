@@ -1,0 +1,87 @@
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+.data/
+.tmp/
+.exports/
+*.pyc
+*.egg-info/
+frontend/node_modules/
+frontend/dist/
+storage/
+.env
+*.zip
+# Python 虚拟环境
+.venv/
+.venv-stats/
+
+# 敏感配置
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 数据库与运行数据
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.log
+
+# 调查资料与知识库
+# 只发布运行时注册表和六份公开规范，案例和其他知识资源不得自动加入。
+/resources/*
+!/resources/knowledge/
+/resources/knowledge/*
+!/resources/knowledge/standards/
+/resources/knowledge/standards/*
+!/resources/knowledge/standards/registry.json
+!/resources/knowledge/standards/01_AI辅助田野调查总体规范.md
+!/resources/knowledge/standards/02_调查资料采集与标准化处理规范.md
+!/resources/knowledge/standards/03_定性研究分析规范与输出模板.md
+!/resources/knowledge/standards/04_定量研究分析规范与输出模板.md
+!/resources/knowledge/standards/05_多源综合分析与研究成果生成规范.md
+!/resources/knowledge/standards/06_数据安全与证据溯源规范.md
+/backups/
+/output/
+/verification/
+/third_party_refs/
+
+# 临时文件与工具
+/tmp_kb_merge/
+/tmp_kb_normalized/
+/tool_kit/
+/smtp_email_update_increment/
+.asr_sdk_probe/
+.codex_docx_render_check/
+.workbuddy/
+.slidep/
+*.miora
+
+# 本地编辑器
+.vscode/
+.idea/
+
+# 仅在授权的本地环境使用，文件内有访谈节选或问卷汇总。
+/scripts/verify_phase3_real_workflow.py
+/scripts/verify_phase4_real_workflow.py
+/tests/test_analysis_modes.py
+/docs/阶段三_真实识别结果/
+/docs/ui-preview/
+/docs/RELEASE_2026-12-02.md
+/docs/*清理执行记录*.md
+/docs/*资料盘点*.md
+/docs/*开发报告与交付说明*.md
+/.07_AI研究成果质量评价标准.ref/
+/0[1-6]_*.md
+/07_*.xlsx
+/问野WENYE_AI_*
+*.sqlite3
+*.db-journal
+*.sql
+*.dump
+*.bak
+*.pfx
+*.p12
+*.tar.gz
+*.7z

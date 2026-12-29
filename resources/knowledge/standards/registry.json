@@ -1,0 +1,78 @@
+{
+  "registry_version": "v1",
+  "updated_at": "2026-12-02",
+  "standards": [
+    {
+      "standard_id": "WY-FIELD-01",
+      "title": "AI辅助田野调查总体规范",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/01_AI辅助田野调查总体规范.md",
+      "applies_to": ["research_design", "qualitative", "quantitative", "statistics_report", "multi_source", "artifact_generation"],
+      "load_mode": "digest",
+      "budget_chars": 500,
+      "checks": ["V6", "V7"],
+      "effective_from": "2026-12-02"
+    },
+    {
+      "standard_id": "WY-FIELD-02",
+      "title": "调查资料采集与标准化处理规范",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/02_调查资料采集与标准化处理规范.md",
+      "applies_to": ["research_design", "data_processing"],
+      "load_mode": "digest",
+      "budget_chars": 450,
+      "checks": ["V7"],
+      "effective_from": "2026-12-02"
+    },
+    {
+      "standard_id": "WY-FIELD-03",
+      "title": "定性研究分析规范与输出模板",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/03_定性研究分析规范与输出模板.md",
+      "applies_to": ["qualitative", "multi_source", "artifact_generation"],
+      "load_mode": "digest",
+      "budget_chars": 500,
+      "checks": ["V1", "V2", "V6"],
+      "effective_from": "2026-12-02"
+    },
+    {
+      "standard_id": "WY-FIELD-04",
+      "title": "定量研究分析规范与输出模板",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/04_定量研究分析规范与输出模板.md",
+      "applies_to": ["quantitative", "statistics_report", "artifact_generation"],
+      "load_mode": "digest",
+      "budget_chars": 500,
+      "checks": ["V3", "V5"],
+      "effective_from": "2026-12-02"
+    },
+    {
+      "standard_id": "WY-FIELD-05",
+      "title": "多源综合分析与研究成果生成规范",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/05_多源综合分析与研究成果生成规范.md",
+      "applies_to": ["multi_source", "artifact_generation"],
+      "load_mode": "digest",
+      "budget_chars": 450,
+      "checks": ["V2", "V4", "V5"],
+      "effective_from": "2026-12-02"
+    },
+    {
+      "standard_id": "WY-FIELD-06",
+      "title": "数据安全与证据溯源规范",
+      "version": "1.0.0",
+      "status": "试行",
+      "path": "knowledge/standards/06_数据安全与证据溯源规范.md",
+      "applies_to": ["research_design", "data_processing", "qualitative", "quantitative", "statistics_report", "multi_source", "artifact_generation"],
+      "load_mode": "digest",
+      "budget_chars": 450,
+      "checks": ["V7"],
+      "effective_from": "2026-12-02"
+    }
+  ]
+}
